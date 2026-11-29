@@ -41,3 +41,23 @@ sources:
             description: "Transaction amount in original currency"
             tests:
               - not_null
+      - name: account_events
+        description: "Raw account events: logins, profile changes, card requests (from generate_account_events.py)"
+        config:
+          loaded_at_field: uploaded_at
+          freshness:
+            warn_after: {count: 24, period: hour}
+        columns:
+          - name: event_id
+            description: "Unique event identifier"
+            tests:
+              - not_null
+              - unique
+          - name: account_id
+            description: "Customer account identifier, joins to transactions"
+            tests:
+              - not_null
+          - name: event_ts
+            description: "Event timestamp"
+            tests:
+              - not_null

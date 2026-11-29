@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_account_events
+    description: "Cleaned account events: logins, profile changes, card requests. Invalid records are flagged, not removed."
+    columns:
+      - name: event_id
+        description: "One row = one event (grain)"
+        tests:
+          - unique
+          - not_null
+      - name: channel
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ONLSVCS', 'MOBILEAPP', 'PHN']
+      - name: action
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['LOGIN_SUCCESS', 'LOGIN_FAILED', 'RUSH_CARD', 'EMAIL_CHANGE',
+                         'PHONE_CHANGE', 'PHONE_ADDED', 'PHYSICAL_ADDRESS_CHANGE', 'MAIL_ADDRESS_CHANGE']
+      - name: otp_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['VERIFIED', 'FAILED', 'NOT_REQUIRED']
